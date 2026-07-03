@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rede de Hopfield</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div>
+          <h1>Rede de Hopfield</h1>
+          <p id="statusMessage">Desenhe um dígito treinado: 0, 3, 5, 7 ou 9.</p>
+        </div>
+      </header>
+
+      <section class="workspace">
+        <div class="drawing-area">
+          <canvas id="drawCanvas" width="280" height="280"></canvas>
+        </div>
+
+        <div class="controls">
+          <label class="noise-control">
+            <span>Ruído</span>
+            <input id="noiseRange" type="range" min="0" max="45" value="0">
+            <output id="noiseValue">0%</output>
+          </label>
+          <label class="noise-control">
+            <span>Traço</span>
+            <input id="brushRange" type="range" min="1" max="4" value="2">
+            <output id="brushValue">2 células</output>
+          </label>
+          <div class="actions">
+            <button id="clearButton" class="secondary-button" type="button">Limpar</button>
+            <button id="recoverButton" class="primary-button" type="button">Recuperar</button>
+          </div>
+          <div class="symbol-strip" aria-label="Dígitos disponíveis">
+            <span>0</span>
+            <span>3</span>
+            <span>5</span>
+            <span>7</span>
+            <span>9</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="results">
+        <article class="prediction-card">
+          <h2>Resultado</h2>
+          <strong id="symbolResult" class="symbol-result">-</strong>
+        </article>
+        <article class="decisions-card">
+          <h2>Decisões técnicas</h2>
+          <ul>
+            <li>Dataset local em `.npy` com imagens `28x28`.</li>
+            <li>Apenas dígitos `0`, `3`, `5`, `7` e `9`.</li>
+            <li>Pixels binários em `-1` e `1`.</li>
+            <li>Hopfield manual com NumPy e regra pseudo-inversa.</li>
+            <li>Canvas desenha direto na grade `28x28`.</li>
+          </ul>
+        </article>
+        <article class="samples-card">
+          <div class="samples-header">
+            <h2>Amostras reais</h2>
+            <select id="sampleDigitSelect" aria-label="Dígito das amostras">
+              <option value="0">0</option>
+              <option value="3">3</option>
+              <option value="5">5</option>
+              <option value="7">7</option>
+              <option value="9" selected>9</option>
+            </select>
+          </div>
+          <div id="sampleGrid" class="sample-grid"></div>
+        </article>
+        <article class="preview-card">
+          <h2>Original</h2>
+          <canvas id="originalPreview" width="140" height="140"></canvas>
+        </article>
+        <article class="preview-card">
+          <h2>Entrada binária</h2>
+          <canvas id="binaryPreview" width="140" height="140"></canvas>
+        </article>
+        <article class="preview-card">
+          <h2>Recuperado</h2>
+          <canvas id="recoveredPreview" width="140" height="140"></canvas>
+        </article>
+      </section>
+
+      <section id="infoCards" class="info-cards" aria-label="Decisões técnicas do projeto"></section>
+    </main>
+
+    <script src="/static/script.js"></script>
+  </body>
+</html>

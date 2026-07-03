@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+model/
+data/raw/
+CompleteDataSet_testing_tuples.npy
